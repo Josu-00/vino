@@ -1,25 +1,92 @@
-# Laravel + React Starter Kit
+# vino
 
-## Introduction
+A web application built with **Laravel 12**, **Inertia.js**, **React 19**, and **TypeScript**.
 
-Our React starter kit provides a robust, modern starting point for building Laravel applications with a React frontend using [Inertia](https://inertiajs.com).
+## Tech Stack
 
-Inertia allows you to build modern, single-page React applications using classic server-side routing and controllers. This lets you enjoy the frontend power of React combined with the incredible backend productivity of Laravel and lightning-fast Vite compilation.
+| Layer       | Technology                                      |
+|-------------|-------------------------------------------------|
+| Backend     | PHP 8.2+, Laravel 12, Laravel Fortify           |
+| Frontend    | React 19, TypeScript, Vite 7                    |
+| Routing     | Inertia.js v2 (no separate API layer needed)    |
+| Styling     | Tailwind CSS v4, shadcn/ui, Radix UI            |
+| Testing     | Pest 3 (PHP), ESLint + TypeScript type checking |
+| Storage     | Cloudinary, Google Cloud Storage                |
+| Auth        | Laravel Fortify                                 |
 
-This React starter kit utilizes React 19, TypeScript, Tailwind, and the [shadcn/ui](https://ui.shadcn.com) and [radix-ui](https://www.radix-ui.com) component libraries.
+## Requirements
 
-## Official Documentation
+- PHP 8.2+ with extensions: `pdo`, `pdo_sqlite` (or `pdo_mysql`), `mbstring`, `zip`
+- [Composer](https://getcomposer.org) v2
+- Node.js 22+ and npm
+- SQLite (default for local dev) or MySQL/PostgreSQL
 
-Documentation for all Laravel starter kits can be found on the [Laravel website](https://laravel.com/docs/starter-kits).
+## Setup
 
-## Contributing
+```bash
+# 1. Clone the repository
+git clone https://github.com/Josu-00/vino.git
+cd vino
 
-Thank you for considering contributing to our starter kit! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# 2. Copy environment file and generate app key
+cp .env.example .env
+php artisan key:generate
 
-## Code of Conduct
+# 3. Run database migrations
+php artisan migrate
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 4. Install PHP dependencies
+composer install
+
+# 5. Install Node dependencies
+npm install
+```
+
+> **Note:** `.env.example` is pre-configured to use SQLite (`DB_CONNECTION=sqlite`) for local development. No external database setup is required out of the box.
+
+## Development
+
+```bash
+# Start all dev processes (Laravel server + Vite HMR + queue worker)
+composer dev
+
+# Or start frontend only
+npm run dev
+```
+
+## Running Tests
+
+```bash
+# PHP tests (Pest)
+composer test
+# or
+php artisan test
+
+# Frontend lint + TypeScript type check
+npm run lint
+npm run types
+```
+
+## Docker
+
+Build and run the application in a container:
+
+```bash
+# Build the image (includes frontend asset compilation)
+docker build -t vino .
+
+# Run the container
+docker run --rm -p 8000:8000 \
+  -e APP_KEY=base64:your_key_here \
+  -e APP_ENV=production \
+  -e DB_CONNECTION=sqlite \
+  vino
+```
+
+The app will be available at `http://localhost:8000`.
+
+> **Environment variables:** Pass all required `.env` values as `-e` flags or via a `.env` file with `--env-file .env`.
 
 ## License
 
-The Laravel + React starter kit is open-sourced software licensed under the MIT license.
+This project is open-sourced under the [MIT license](LICENSE).
